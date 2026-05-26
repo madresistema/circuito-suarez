@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Circuito Ciudad</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#eef2f7;
+    overflow-x:hidden;
+    color:#0f172a;
+}
+
+/* =========================
+LAYOUT
+========================= */
+
+.app{
+    display:flex;
+    min-height:100vh;
+}
+
+/* =========================
+SIDEBAR
+========================= */
+
+.sidebar{
+    width:300px;
+    background:linear-gradient(180deg,#06205c 0%, #04153d 100%);
+    color:white;
+    padding:22px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+    z-index:100;
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:30px;
+}
+
+.logo-icon{
+    width:65px;
+    height:65px;
+    background:#0d6efd;
+    border-radius:18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    font-weight:700;
+}
+
+.logo h1{
+    font-size:34px;
+    line-height:1;
+}
+
+.logo span{
+    color:#4ea1ff;
+}
+
+.subtitle{
+    font-size:13px;
+    opacity:.8;
+}
+
+.menu{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.menu button{
+    border:none;
+    background:transparent;
+    color:white;
+    padding:16px 18px;
+    border-radius:18px;
+    font-size:17px;
+    font-weight:500;
+    text-align:left;
+    cursor:pointer;
+    transition:.2s;
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.menu button:hover{
+    background:rgba(255,255,255,0.1);
+}
+
+.menu .active{
+    background:linear-gradient(90deg,#0d6efd,#0b5ed7);
+}
+
+.download-app{
+    margin-top:25px;
+    background:rgba(255,255,255,0.08);
+    padding:20px;
+    border-radius:22px;
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+.download-app h3{
+    margin-bottom:10px;
+}
+
+.store-buttons{
+    display:flex;
+    gap:10px;
+    margin-top:15px;
+}
+
+.store{
+    flex:1;
+    background:white;
+    color:#111;
+    border-radius:14px;
+    padding:10px;
+    text-align:center;
+    font-size:14px;
+    font-weight:600;
+}
+
+/* =========================
+MAIN
+========================= */
+
+.main{
+    margin-left:300px;
+    width:calc(100% - 300px);
+    padding:22px;
+}
+
+/* =========================
+TOPBAR
+========================= */
+
+.topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.search{
+    flex:1;
+    position:relative;
+}
+
+.search input{
+    width:100%;
+    height:65px;
+    border:none;
+    border-radius:22px;
+    padding:0 70px 0 28px;
+    font-size:18px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.05);
+}
+
+.search button{
+    position:absolute;
+    right:8px;
+    top:8px;
+    width:50px;
+    height:50px;
+    border:none;
+    border-radius:16px;
+    background:#0d6efd;
+    color:white;
+    font-size:22px;
+    cursor:pointer;
+}
+
+.top-actions{
+    display:flex;
+    gap:18px;
+    align-items:center;
+}
+
+.top-card{
+    background:white;
+    padding:16px 18px;
+    border-radius:18px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.05);
+    font-weight:600;
+}
+
+/* =========================
+GRID
+========================= */
+
+.content{
+    display:grid;
+    grid-template-columns:1fr 340px;
+    gap:22px;
+    margin-top:22px;
+}
+
+/* =========================
+HERO
+========================= */
+
+.hero{
+    position:relative;
+    height:230px;
+    border-radius:30px;
+    overflow:hidden;
+    background:url('https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=1600&auto=format&fit=crop') center/cover;
+    margin-bottom:22px;
+}
+
+.hero::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.25);
+}
+
+.hero-content{
+    position:absolute;
+    left:30px;
+    top:30px;
+    color:white;
+    z-index:2;
+}
+
+.hero-content h2{
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+.hero-content p{
+    font-size:20px;
+    opacity:.95;
+}
+
+/* =========================
+CATEGORIES
+========================= */
+
+.categories{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:16px;
+    margin-bottom:24px;
+}
+
+.category{
+    background:white;
+    border-radius:22px;
+    padding:18px;
+    text-align:center;
+    box-shadow:0 5px 20px rgba(0,0,0,0.05);
+    transition:.2s;
+    cursor:pointer;
+}
+
+.category:hover{
+    transform:translateY(-4px);
+}
+
+.category .icon{
+    width:60px;
+    height:60px;
+    margin:auto;
+    border-radius:18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:26px;
+    color:white;
+    margin-bottom:12px;
+}
+
+.orange{background:#ff7b00;}
+.green{background:#13c06a;}
+.purple{background:#8e44ff;}
+.blue{background:#0d6efd;}
+.lime{background:#59c000;}
+.red{background:#ff4b4b;}
+.gray{background:#c5cad5;}
+
+/* =========================
+SECTION
+========================= */
+
+.section-title{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:18px;
+}
+
+.section-title h3{
+    font-size:28px;
+}
+
+.section-title a{
+    color:#0d6efd;
+    text-decoration:none;
+    font-weight:600;
+}
+
+/* =========================
+CARDS
+========================= */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+}
+
+.card{
+    background:white;
+    border-radius:24px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,0.05);
+    transition:.2s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.card-body{
+    padding:18px;
+}
+
+.card h4{
+    font-size:20px;
+    margin-bottom:6px;
+}
+
+.card p{
+    color:#64748b;
+    margin-bottom:10px;
+}
+
+.badge{
+    display:inline-block;
+    background:#d1fae5;
+    color:#047857;
+    padding:6px 12px;
+    border-radius:999px;
+    font-size:13px;
+    font-weight:600;
+}
+
+/* =========================
+BOTTOM BOXES
+========================= */
+
+.bottom-boxes{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+    margin-top:28px;
+}
+
+.info-box{
+    padding:24px;
+    border-radius:28px;
+    color:#111827;
+    min-height:150px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.05);
+}
+
+.info-box h3{
+    font-size:24px;
+    margin-bottom:10px;
+}
+
+.bg1{background:#d9fff0;}
+.bg2{background:#dce9ff;}
+.bg3{background:#f1ddff;}
+.bg4{background:#fff1d6;}
+
+/* =========================
+RIGHT PANEL
+========================= */
+
+.side-panel{
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+}
+
+.panel{
+    background:white;
+    border-radius:28px;
+    padding:22px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.05);
+}
+
+.panel-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
+}
+
+.news{
+    display:flex;
+    gap:12px;
+    margin-bottom:16px;
+}
+
+.news img{
+    width:90px;
+    height:70px;
+    object-fit:cover;
+    border-radius:16px;
+}
+
+.news h5{
+    font-size:15px;
+    margin-bottom:5px;
+}
+
+.offer{
+    display:flex;
+    gap:12px;
+    margin-bottom:18px;
+}
+
+.offer img{
+    width:90px;
+    height:80px;
+    border-radius:16px;
+    object-fit:cover;
+}
+
+.offer-price{
+    color:#ef4444;
+    font-size:22px;
+    font-weight:700;
+}
+
+.publish-box{
+    text-align:center;
+}
+
+.publish-box button{
+    width:100%;
+    margin-top:18px;
+    border:none;
+    background:#0d6efd;
+    color:white;
+    height:58px;
+    border-radius:18px;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+/* =========================
+FOOTER
+========================= */
+
+.footer{
+    margin-top:30px;
+    background:#03153f;
+    border-radius:24px;
+    padding:25px;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+/* =========================
+RESPONSIVE
+========================= */
+
+@media(max-width:1500px){
+
+    .cards{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .categories{
+        grid-template-columns:repeat(4,1fr);
+    }
+
+    .bottom-boxes{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:1100px){
+
+    .sidebar{
+        position:relative;
+        width:100%;
+        height:auto;
+    }
+
+    .main{
+        width:100%;
+        margin-left:0;
+    }
+
+    .app{
+        flex-direction:column;
+    }
+
+    .content{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:700px){
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .categories{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .bottom-boxes{
+        grid-template-columns:1fr;
+    }
+
+    .hero-content h2{
+        font-size:30px;
+    }
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div>
+
+            <div class="logo">
+                <div class="logo-icon">🏙️</div>
+
+                <div>
+                    <h1>Circuito <span>Ciudad</span></h1>
+                    <div class="subtitle">
+                        Todo tu ciudad en un solo lugar
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu">
+
+                <button class="active">🏠 Inicio</button>
+                <button>🛍️ Comercios</button>
+                <button>🏥 Hospitales y Salud</button>
+                <button>🏛️ Instituciones</button>
+                <button>🏢 Municipio</button>
+                <button>📞 Teléfonos útiles</button>
+                <button>🚚 Delivery</button>
+                <button>🗺️ Mapa</button>
+                <button>📰 Noticias</button>
+                <button>🔥 Ofertas y Combos</button>
+                <button>➕ Publicar comercio</button>
+
+            </div>
+
+        </div>
+
+        <div class="download-app">
+
+            <h3>Descargá la App</h3>
+            <p>Disponible próximamente</p>
+
+            <div class="store-buttons">
+                <div class="store">Google Play</div>
+                <div class="store">App Store</div>
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <!-- TOPBAR -->
+        <div class="topbar">
+
+            <div class="search">
+                <input type="text" placeholder="Buscar comercios, servicios, lugares..." />
+                <button>🔍</button>
+            </div>
+
+            <div class="top-actions">
+                <div class="top-card">🔔 Notificaciones</div>
+                <div class="top-card">❤️ Favoritos</div>
+                <div class="top-card">👤 Mi cuenta</div>
+            </div>
+
+        </div>
+
+        <div class="content">
+
+            <!-- LEFT -->
+            <div>
+
+                <!-- HERO -->
+                <div class="hero">
+
+                    <div class="hero-content">
+                        <h2>Explorá tu ciudad</h2>
+                        <p>
+                            Encontrá todo lo que necesitás cerca tuyo
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- CATEGORIES -->
+                <div class="categories">
+
+                    <div class="category">
+                        <div class="icon orange">🛍️</div>
+                        Comercios
+                    </div>
+
+                    <div class="category">
+                        <div class="icon green">➕</div>
+                        Salud
+                    </div>
+
+                    <div class="category">
+                        <div class="icon purple">🏛️</div>
+                        Sedes
+                    </div>
+
+                    <div class="category">
+                        <div class="icon blue">🏢</div>
+                        Municipio
+                    </div>
+
+                    <div class="category">
+                        <div class="icon lime">📞</div>
+                        Teléfonos
+                    </div>
+
+                    <div class="category">
+                        <div class="icon red">🛵</div>
+                        Envíos
+                    </div>
+
+                    <div class="category">
+                        <div class="icon gray">•••</div>
+                        Más
+                    </div>
+
+                </div>
+
+                <!-- SECTION -->
+                <div class="section-title">
+                    <h3>⭐ Comercios destacados</h3>
+                    <a href="#">Ver todos</a>
+                </div>
+
+                <!-- CARDS -->
+                <div class="cards">
+
+                    <div class="card">
+
+                        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=1200&auto=format&fit=crop">
+
+                        <div class="card-body">
+
+                            <h4>Supermercado Suárez</h4>
+                            <p>Alimentos</p>
+
+                            <div class="badge">🟢 Abierto ahora</div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="card">
+
+                        <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?q=80&w=1200&auto=format&fit=crop">
+
+                        <div class="card-body">
+
+                            <h4>Farmacia Centro</h4>
+                            <p>Farmacia</p>
+
+                            <div class="badge">🛵 Delivery</div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="card">
+
+                        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1200&auto=format&fit=crop">
+
+                        <div class="card-body">
+
+                            <h4>Pizzería La Esquina</h4>
+                            <p>Gastronomía</p>
+
+                            <div class="badge">🔥 Oferta del día</div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="card">
+
+                        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1200&auto=format&fit=crop">
+
+                        <div class="card-body">
+
+                            <h4>Ferretería Suárez</h4>
+                            <p>Ferretería</p>
+
+                            <div class="badge">🚚 Envíos</div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- BOTTOM -->
+                <div class="bottom-boxes">
+
+                    <div class="info-box bg1">
+                        <h3>🔍 Buscador rápido</h3>
+                        <p>
+                            Encontrá lo que necesitás al instante.
+                        </p>
+                    </div>
+
+                    <div class="info-box bg2">
+                        <h3>📍 Mapa interactivo</h3>
+                        <p>
+                            Explorá comercios y lugares cercanos.
+                        </p>
+                    </div>
+
+                    <div class="info-box bg3">
+                        <h3>🛵 Delivery integrado</h3>
+                        <p>
+                            Pedidos y envíos en tiempo real.
+                        </p>
+                    </div>
+
+                    <div class="info-box bg4">
+                        <h3>📢 Publicá tu comercio</h3>
+                        <p>
+                            Sumá tu negocio a la plataforma.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- FOOTER -->
+                <div class="footer">
+
+                    <div>© Circuito Ciudad 2026</div>
+                    <div>Sobre nosotros</div>
+                    <div>Contacto</div>
+                    <div>WhatsApp: 2926 000000</div>
+                    <div>info@circuitociudad.com</div>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT -->
+            <div class="side-panel">
+
+                <!-- NEWS -->
+                <div class="panel">
+
+                    <div class="panel-title">
+                        <h3>📰 Noticias</h3>
+                        <a href="#">Ver todas</a>
+                    </div>
+
+                    <div class="news">
+
+                        <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?q=80&w=1000&auto=format&fit=crop">
+
+                        <div>
+                            <h5>Nuevas obras en el centro</h5>
+                            <p>Hace 2 horas</p>
+                        </div>
+
+                    </div>
+
+                    <div class="news">
+
+                        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=1000&auto=format&fit=crop">
+
+                        <div>
+                            <h5>Feria artesanal este fin de semana</h5>
+                            <p>Hace 5 horas</p>
+                        </div>
+
+                    </div>
+
+                    <div class="news">
+
+                        <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=1000&auto=format&fit=crop">
+
+                        <div>
+                            <h5>Torneo local y resultados</h5>
+                            <p>Hace 1 día</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- OFFERS -->
+                <div class="panel">
+
+                    <div class="panel-title">
+                        <h3>🔥 Ofertas</h3>
+                        <a href="#">Ver todas</a>
+                    </div>
+
+                    <div class="offer">
+
+                        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1000&auto=format&fit=crop">
+
+                        <div>
+                            <h5>2 Pizzas + Gaseosa</h5>
+                            <div class="offer-price">$19.990</div>
+                        </div>
+
+                    </div>
+
+                    <div class="offer">
+
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1000&auto=format&fit=crop">
+
+                        <div>
+                            <h5>Combo hamburguesa</h5>
+                            <div class="offer-price">$8.900</div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- PUBLISH -->
+                <div class="panel publish-box">
+
+                    <h2>¿Tenés un comercio?</h2>
+
+                    <p>
+                        Registralo gratis y sumate al circuito.
+                    </p>
+
+                    <button>
+                        Publicar mi comercio
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>
